@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Falcon Recon | AI Pre-Wedding & Video Studio</title>
+    <style>
+        :root { --bg: #090d16; --card: #131b2e; --accent: #f43f5e; --gold: #fbbf24; --text: #f8fafc; --muted: #94a3b8; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background: var(--bg); color: var(--text); line-height: 1.6; }
+        
+        header { background: #04070d; padding: 15px 5%; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #1e293b; position: sticky; top: 0; z-index: 100; flex-wrap: wrap; gap: 10px; }
+        .logo { font-size: 1.5rem; font-weight: 800; letter-spacing: 1px; }
+        .logo span { color: var(--accent); }
+        nav { display: flex; gap: 18px; flex-wrap: wrap; align-items: center; }
+        nav a { color: var(--text); text-decoration: none; font-size: 0.92rem; font-weight: 600; transition: 0.2s; }
+        nav a:hover { color: var(--gold); }
+        .nav-btn { background: var(--accent); padding: 7px 16px; border-radius: 6px; color: white !important; }
+
+        .hero { padding: 45px 20px; text-align: center; background: radial-gradient(circle at top, #1e1b4b 0%, var(--bg) 75%); }
+        .badge { background: rgba(244,63,94,0.15); color: #fda4af; border: 1px solid rgba(244,63,94,0.4); padding: 5px 15px; border-radius: 20px; font-size: 0.85rem; display: inline-block; margin-bottom: 12px; }
+        .hero h1 { font-size: 2.3rem; max-width: 800px; margin: 0 auto 12px; }
+        .hero h1 span { color: var(--gold); }
+        .hero p { color: var(--muted); max-width: 640px; margin: 0 auto 25px; }
+
+        .demo-box { max-width: 920px; margin: 0 auto; background: var(--card); border: 1px solid #2e3b55; border-radius: 16px; padding: 22px; display: flex; align-items: center; justify-content: space-around; gap: 15px; flex-wrap: wrap; }
+        .photo-step { background: #090d16; border: 1px dashed #475569; padding: 15px 25px; border-radius: 12px; text-align: center; }
+        .avatars { display: flex; gap: 10px; justify-content: center; margin-bottom: 8px; }
+        .av { width: 70px; height: 85px; background: #1e293b; border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 1.8rem; border: 1px solid #64748b; }
+        .av small { font-size: 0.65rem; color: #cbd5e1; }
+        .arrow { font-size: 2rem; color: var(--gold); font-weight: bold; }
+        .res-step { background: linear-gradient(135deg, #881337, #4c1d95); padding: 20px; border-radius: 12px; border: 2px solid var(--accent); max-width: 450px; }
+
+        .btn { display: inline-block; background: var(--accent); color: white; padding: 10px 20px; border-radius: 7px; text-decoration: none; font-weight: bold; border: none; cursor: pointer; font-size: 0.9rem; transition: 0.2s; }
+        .btn:hover { opacity: 0.9; }
+        .btn-gold { background: var(--gold); color: #090d16; }
+
+        .channels-bar { max-width: 1100px; margin: 30px auto 0; padding: 0 20px; display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
+        .ch-card { background: var(--card); border: 1px solid #2e3b55; padding: 15px 25px; border-radius: 10px; text-decoration: none; color: white; display: flex; align-items: center; gap: 12px; transition: 0.3s; }
+        .ch-card:hover { border-color: var(--gold); transform: translateY(-2px); }
+
+        .container { max-width: 1180px; margin: 0 auto; padding: 40px 20px; }
+        .sec-title { text-align: center; font-size: 1.9rem; margin-bottom: 6px; }
+        .sec-sub { text-align: center; color: var(--muted); margin-bottom: 30px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(255px, 1fr)); gap: 20px; }
+        .v-card { background: var(--card); border: 1px solid #2e3b55; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; }
+        .thumb { position: relative; height: 280px; background: #1e293b; display: block; overflow: hidden; }
+        .thumb img { width: 100%; height: 100%; object-fit: cover; transition: 0.3s; }
+        .thumb:hover img { transform: scale(1.05); }
+        .play { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); background: rgba(244,63,94,0.95); color: white; width: 52px; height: 52px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; box-shadow: 0 4px 12px rgba(0,0,0,0.6); }
+        .v-info { padding: 14px; text-align: center; }
+        .v-info h4 { font-size: 0.98rem; margin-bottom: 4px; color: #f8fafc; }
+        .v-info p { font-size: 0.8rem; color: var(--gold); margin-bottom: 10px; }
+
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); z-index: 1000; justify-content: center; align-items: center; padding: 15px; }
+        .modal-box { background: var(--card); padding: 25px; border-radius: 12px; max-width: 460px; width: 100%; border: 1px solid #475569; position: relative; }
+        .close { position: absolute; top: 12px; right: 18px; font-size: 1.5rem; cursor: pointer; color: var(--muted); }
+        .fg { margin-bottom: 12px; }
+        .fg label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 4px; }
+        .fg input, .fg textarea { width: 100%; padding: 9px; border-radius: 6px; border: 1px solid #334155; background: #090d16; color: white; }
+
+        footer { background: #04070d; text-align: center; padding: 35px 20px; border-top: 1px solid #1e293b; color: var(--muted); font-size: 0.85rem; margin-top: 40px; }
+        footer a { color: #38bdf8; text-decoration: none; }
+        .policy-box { max-width: 850px; margin: 15px auto 0; padding-top: 15px; border-top: 1px solid #1e293b; font-size: 0.78rem; color: #64748b; text-align: left; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">FALCON <span>RECON</span></div>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#samples">Pre-Wedding Videos</a>
+            <a href="#channels">YouTube Channels</a>
+            <a href="#contact">Policies & Contact</a>
+            <a href="#order" class="nav-btn" onclick="openModal('1-Min AI Pre-Wedding Video (₹500 / $10)')">Order Now</a>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="badge">✨ AI Selfie to Video • Worldwide Service</div>
+        <h1>Turn 2 Simple Selfies Into a <span>Dream Pre-Wedding Video</span></h1>
+        <p>Send us 2 normal photos and get a 1-minute romantic video in Kashmir, Leh-Ladakh, Paris, or any destination with designer wedding outfits.</p>
+
+        <div class="demo-box">
+            <div class="photo-step">
+                <div class="avatars">
+                    <div class="av">👨🏻<small>Selfie 1</small></div>
+                    <div class="av">👩🏻<small>Selfie 2</small></div>
+                </div>
+                <strong>2 Normal Selfies</strong>
+            </div>
+            <div class="arrow">➔</div>
+            <div class="res-step">
+                <h3>🎬 1-Minute AI Pre-Wedding Video</h3>
+                <p style="font-size:0.88rem; margin: 8px 0 14px;">Royal Outfits + Real Face Match + Favorite Song</p>
+                <button class="btn btn-gold" onclick="openModal('1-Min AI Pre-Wedding Video (₹500 / $10)')">Order Now (₹500 / $10)</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="channels" class="channels-bar">
+        <a href="https://www.youtube.com/@FalconRecon-y4c" target="_blank" class="ch-card">
+            <span style="font-size:1.8rem;">🎬</span>
+            <div><strong>Falcon Recon</strong><br><small style="color:#38bdf8;">Official YouTube Channel ↗</small></div>
+        </a>
+        <a href="https://www.youtube.com/@EvergreenFrames-f7k" target="_blank" class="ch-card">
+            <span style="font-size:1.8rem;">🌿</span>
+            <div><strong>Evergreen Frames</strong><br><small style="color:#38bdf8;">Pre-Wedding & Music Channel ↗</small></div>
+        </a>
+    </section>
+
+    <section id="samples" class="container">
+        <h2 class="sec-title">Pre-Wedding AI Video Samples (16 Demos)</h2>
+        <p class="sec-sub">Click any video poster to watch on YouTube, or click "Order Like This" to book yours</p>
+        
+        <div class="grid">
+            <div class="v-card">
+                <a href="https://www.youtube.com/watch?v=wKPEf5OkEzQ" target="_blank" class="thumb"><img src="https://i.ytimg.com/vi/wKPEf5OkEzQ/hqdefault.jpg" alt="Leh-Ladakh & Snowy Mountains"><div class="play">▶</div></a>
+                <div class="v-info"><h4>Leh-Ladakh & Snowy Mountains</h4><p>Gehra Hua • Superbike & Snow</p><button class="btn" style="width:100%;" onclick="openModal('Leh-Ladakh Pre-Wedding (₹500 / $10)')">Order Like This</button></div>
+            </div>
+            <div class="v-card">
+                <a href="https://www.youtube.com/watch?v=_dGT8MMWUNo" target="_blank" class="thumb"><img src="https://i.ytimg.com/vi/_dGT8MMWUNo/hqdefault.jpg" alt="90s Bollywood Retro Pre-Wedding"><div class="play">▶</div></a>
+                <div class="v-info"><h4>90s Bollywood Retro Pre-Wedding</h4><p>Chehra Kya Dekhte Ho</p><button class="btn" style="width:100%;" onclick="openModal('90s Retro Pre-Wedding (₹500 / $10)')">Order Like This</button></div>
+            </div>
+            <div class="v-card">
+                <a href="https://www.youtube.com/watch?v=ZhvoBpFByqw" target="_blank" class="thumb"><img src="https://i.ytimg.com/vi/ZhvoBpFByqw/hqdefault.jpg" alt="Janam Janam Ka Sath Couple Video"><div class="play">▶</div></a>
+                <div class="v-info"><h4>Janam Janam Ka Sath Couple Video</h4><p>Romantic Destination Theme</p><button class="btn" style="width:100%;" onclick="openModal('Janam Janam Video (₹500 / $10)')">Order Like This</button></div>
+            </div>
+            <div class="v-card">
+                <a href="https://www.youtube.com/watch?v=A6XpkccsyvM" target="_blank" class="thumb"><img src="https://i.ytimg.com/vi/A6XpkccsyvM/hqdefault.jpg" alt="Din Mahine Saal Romantic Story"><div class="play">▶</div></a>
+                <div class="v-info"><h4>Din Mahine Saal Romantic Story</h4><p>Cinematic Couple Makeover</p><button class="btn" style="width:100%;" onclick="openModal('Din Mahine Saal Video (₹500 / $10)')">Order Like This</button></div>
+            </div>
+            <div class="v-card">
+                <a href="https://www.youtube.com/watch?v=A0I4xW7MO_g" target="_blank" class="thumb"><img src="https://i.ytimg.com/vi/A0I4xW7MO_g/hqdefault.jpg" alt="Chehra Kya Dekhte Ho Special"><div class="play">▶</div></a>
+                <div class="v-info"><h4>Chehra Kya Dekhte Ho Special</h4><p>Dreamy Outfit & Location</p><button class="btn" style="width:100%;" onclick="openModal('Chehra Kya Dekhte Ho Special (₹500 / $10)')">Order Like This</button></div>
+            </div>
+            <div class="v-card">
+                <a href="https://www.youtube.com/watch?v=0xaF3wLLv4U" target="_blank" class="thumb"><img src="https://i.ytimg.com/vi/0xaF3wLLv4U/hqdefault.jpg" alt="Tumko Humne Maan Liya Rab"><div class="play">▶</div></a>
+                <div class="v-info"><h4>Tumko Humne Maan Liya Rab</h4><p>Emotional Wedding Song</p><button class="btn" style="width:100%;" onclick="openModal('Tumko Humne Video (₹500 / $10)')">Order Like This</button></div>
+            </div>
+            <div class="v-card">
+                <a href="https://www.youtube.com/watch?v=xD-wRQWeKzs" target="_blank" class="thumb"><img src="https://i.ytimg.com/vi/xD-wRQWeKzs/hqdefault.jpg" alt="Rab Ne Banaya Tujhe Mere Liye"><div class="play">▶</div></a>
+                <div class="v-info"><h4>Rab Ne Banaya Tujhe Mere Liye</h4><p>Royal Couple Transformation</p><button class="btn" style="width:100%;" onclick="openModal('Rab Ne Banaya Video (₹500 / $10)')">Order Like This</button></div>
+            </div>
+            <div class="v-card">
+                <a href="https://www.youtube.com/watch?v=fG5v21saEk0" target="_blank" class="thumb"><img src="https://i.ytimg.com/vi/fG5v21saEk0/hqdefault.jpg" alt="Chale Hi Jana Hai Retro Vibes"><div class="play">▶</div></a>
+                <div class="v-info"><h4>Chale Hi Jana Hai Retro Vibes</h4><p>70s Classic Bollywood Style</p><button class="btn" style="width:100%;" onclick="openModal('70s Retro Video (₹500 / $10)')">Order Like This</button></div>
+            </div>
+            <div class="v-card">
+                <a href="https://www.youtube.com/watch?v=isLQY0lnsDA" target="_blank" class="thumb"><img src="https://i.ytimg.com/vi/isLQY0lnsDA/hqdefault.jpg" alt="Chup Gaye Sare Nazare"><div class="play">▶</div></a>
+                <div class="v-info"><h4>Chup Gaye Sare Nazare</h4><p>Evergreen Romantic Duet</p><button class="btn" style="width:100%;" onclick="openModal('Chup Gaye Sare Nazare Video (₹500 / $10)')">Order Like This</button></div>
+            </div>
+            <div class="v-card">
+                <a href="https://www.youtube.com/watch?v=y1OQNI3G9so" target="_blank" class="thumb"><img src="https://i.ytimg.com/vi/y1OQNI3G9so/hqdefault.jpg" alt="Din Mahine Saal Gujarte Jayenge"><div class="play">▶</div></a>
+                <div class="v-info"><h4>Din Mahine Saal Gujarte Jayenge</h4><p>Forever Together Theme</p><button class="btn" style="width:100%;" onclick="openModal('Forever Together Video (₹500 / $10)')">Order Like This</button></div>
+            </div>
+            <div class="v-card">
+                <a href="https://www.youtube.com/watch?v=gWF2jsBntwg" target="_blank" class="thumb"><img src="https://i.ytimg.com/vi/gWF2jsBntwg/hqdefault.jpg" alt="Custom AI Couple Music Video"><div class="play">▶</div></a>
+                <div class="v-info"><h4>Custom AI Couple Music Video</h4><p>Selfie to Video Magic</p><button class="btn" style="width:100%;" onclick="openModal('Custom Couple Video (₹500 / $10)')">Order Like This</button></div>
+            </div>
+            <div class="v-card">
+                <a href="https://www.youtube.com/watch?v=qcAbXpiLoQ4" target="_blank" class="thumb"><img src="https://i.ytimg.com/vi/qcAbXpiLoQ4/hqdefault.jpg" alt="Destination Pre-Wedding Special"><div class="play">▶</div></a>
+                <div class="v-info"><h4>Destination Pre-Wedding Special</h4><p>Scenic Hills & Outfits</p><button class="btn" style="width:100%;" onclick="openModal('Destination Pre-Wedding (₹500 / $10)')">Order Like This</button></div>
+            </div>
+            <div class="v-card">
+                <a href="https://www.youtube.com/watch?v=BNUnX6oU6e4" target="_blank" class="thumb"><img src="https://i.ytimg.com/vi/BNUnX6oU6e4/hqdefault.jpg" alt="Romantic Bollywood AI Sequence"><div class="play">▶</div></a>
+                <div class="v-info"><h4>Romantic Bollywood AI Sequence</h4><p>High-Definition Face Match</p><button class="btn" style="width:100%;" onclick="openModal('Bollywood AI Sequence (₹500 / $10)')">Order Like This</button></div>
+            </div>
+            <div class="v-card">
+                <a href="https://www.youtube.com/watch?v=xU9zcBQGP8U" target="_blank" class="thumb"><img src="https://i.ytimg.com/vi/xU9zcBQGP8U/hqdefault.jpg" alt="Dream Couple Pre-Wedding Edit"><div class="play">▶</div></a>
+                <div class="v-info"><h4>Dream Couple Pre-Wedding Edit</h4><p>Custom Song & Locations</p><button class="btn" style="width:100%;" onclick="openModal('Dream Couple Edit (₹500 / $10)')">Order Like This</button></div>
+            </div>
+            <div class="v-card">
+                <a href="https://www.youtube.com/watch?v=ygzRnRpPrSI" target="_blank" class="thumb"><img src="https://i.ytimg.com/vi/ygzRnRpPrSI/hqdefault.jpg" alt="Cinematic Love Story Short"><div class="play">▶</div></a>
+                <div class="v-info"><h4>Cinematic Love Story Short</h4><p>1-Minute Custom Video</p><button class="btn" style="width:100%;" onclick="openModal('Cinematic Love Story (₹500 / $10)')">Order Like This</button></div>
+            </div>
+            <div class="v-card">
+                <a href="https://www.youtube.com/watch?v=8B8FzlSBXyQ" target="_blank" class="thumb"><img src="https://i.ytimg.com/vi/8B8FzlSBXyQ/hqdefault.jpg" alt="Evergreen Romantic Couple Video"><div class="play">▶</div></a>
+                <div class="v-info"><h4>Evergreen Romantic Couple Video</h4><p>AI Outfit & Scene Change</p><button class="btn" style="width:100%;" onclick="openModal('Evergreen Romantic Video (₹500 / $10)')">Order Like This</button></div>
+            </div>
+        </div>
+    </section>
+
+    <div class="modal" id="orderModal">
+        <div class="modal-box">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h3>Order Pre-Wedding Video</h3>
+            <p id="gigTitle" style="color:var(--gold); font-weight:bold; margin-bottom:12px; font-size:0.9rem;"></p>
+            <form onsubmit="sendOrder(event)">
+                <div class="fg"><label>Your Name & Country</label><input type="text" id="cName" required placeholder="e.g. Amit (India) or John (USA)"></div>
+                <div class="fg"><label>Your Email</label><input type="email" id="cEmail" required placeholder="you@gmail.com"></div>
+                <div class="fg"><label>Google Drive Link of 2 Selfies + Location & Song</label><textarea id="cDetails" rows="3" required placeholder="Paste Google Drive photo link + location & song..."></textarea></div>
+                <button type="submit" class="btn" style="width:100%;">Step 1: Send Photos via Email</button>
+            </form>
+            <div style="margin-top:12px; text-align:center; border-top:1px solid #334155; padding-top:10px;">
+                <p style="font-size:0.8rem; color:var(--muted); margin-bottom:6px;">Step 2: Complete Payment</p>
+                <a href="#" target="_blank" class="btn btn-gold" style="width:100%;">💳 Pay ₹500 / $10 via Razorpay</a>
+            </div>
+        </div>
+    </div>
+
+    <footer id="contact">
+        <p><strong>Falcon Recon & Evergreen Frames Digital Studio</strong></p>
+        <p style="margin:6px 0;">Support Email: <a href="mailto:banyalbabita956@gmail.com">banyalbabita956@gmail.com</a> | Location: India (Serving Worldwide)</p>
+        <div class="policy-box">
+            <p><strong>Terms & Conditions:</strong> All AI videos and digital assets are custom-created based on client-provided photos and instructions. Standard delivery time is 24–48 hours via Email/Google Drive.</p>
+            <p style="margin-top:4px;"><strong>Refund & Cancellation Policy:</strong> Since these are personalized digital services, orders can only be cancelled before production begins. Once AI generation starts, refunds are not applicable, though up to 2 minor revisions are included.</p>
+            <p style="margin-top:4px;"><strong>Privacy Policy:</strong> Client photos and personal details are used strictly for creating the ordered video and are permanently deleted within 7 days of delivery.</p>
+        </div>
+    </footer>
+
+    <script>
+        let curGig = "";
+        function openModal(g) {
+            curGig = g;
+            document.getElementById('gigTitle').innerText = g;
+            document.getElementById('orderModal').style.display = 'flex';
+        }
+        function closeModal() {
+            document.getElementById('orderModal').style.display = 'none';
+        }
+        function sendOrder(e) {
+            e.preventDefault();
+            const body = encodeURIComponent("Gig: " + curGig + "\nName/Country: " + document.getElementById('cName').value + "\nEmail: " + document.getElementById('cEmail').value + "\nDetails:\n" + document.getElementById('cDetails').value);
+            window.location.href = "mailto:banyalbabita956@gmail.com?subject=" + encodeURIComponent("Order: " + curGig) + "&body=" + body;
+            closeModal();
+        }
+    </script>
+</body>
+</html>
